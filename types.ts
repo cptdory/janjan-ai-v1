@@ -21,6 +21,11 @@ export interface Recommendation {
   category: 'Watering' | 'Fertilization' | 'Environment' | 'Pest Control';
 }
 
+export interface DailyHeight {
+  day: number;
+  value: number;
+}
+
 export interface AnalysisResult {
   id: string;
   timestamp: number;
@@ -39,6 +44,7 @@ export interface AnalysisResult {
   plantingDate?: number; // Timestamp of when it was planted
   currentHeight?: number; // Height in cm
   growthRate?: number; // Computed cm/week
+  dailyHeights?: DailyHeight[]; // Array of height measurements per day
 }
 
 export interface PlantIssue {

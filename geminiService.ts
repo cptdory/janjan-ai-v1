@@ -2,7 +2,8 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { HealthStatus, AnalysisResult, ChatMessage } from "./types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+// Fix: Initializing GoogleGenAI with API_KEY strictly from process.env per guidelines
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const analyzePlantImage = async (base64Image: string): Promise<AnalysisResult> => {
   const model = "gemini-3-flash-preview";

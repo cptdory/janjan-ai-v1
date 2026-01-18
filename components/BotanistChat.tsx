@@ -16,7 +16,8 @@ const BotanistChat: React.FC<BotanistChatProps> = ({ diagnosis, onClose }) => {
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+  // Fix: Initializing GoogleGenAI with API_KEY strictly from process.env per guidelines
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   const chatRef = useRef<any>(null);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ const BotanistChat: React.FC<BotanistChatProps> = ({ diagnosis, onClose }) => {
         }
       });
     }
-  }, [diagnosis]);
+  }, [diagnosis, ai]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -45,6 +46,7 @@ const BotanistChat: React.FC<BotanistChatProps> = ({ diagnosis, onClose }) => {
     setIsLoading(true);
 
     try {
+      // Fix: chat.sendMessage must use { message: string }
       const response = await chatRef.current.sendMessage({ message: userMsg });
       setMessages(prev => [...prev, { role: 'model', text: response.text }]);
     } catch (error) {
